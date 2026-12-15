@@ -35,7 +35,7 @@
   --line2:#2f4568;
   --ink:#e8eef8;
   --muted:#93a4bd;
-  --faint:#6d7f9a;
+  --faint:#8498b2;
   --teal:#2dd4bf;
   --teal2:#14b8a6;
   --blue:#38bdf8;
@@ -69,8 +69,8 @@ nav{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.88);backdrop-filt
 .btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
 .btn-sm{padding:8px 14px;font-size:13px}
-hero{display:block;padding:72px 0 56px;position:relative;overflow:hidden}
-hero::before{content:"";position:absolute;inset:-20% -10% auto;height:420px;background:radial-gradient(ellipse at 30% 40%,rgba(45,212,191,.16),transparent 55%),radial-gradient(ellipse at 70% 30%,rgba(14,165,233,.14),transparent 50%);pointer-events:none}
+header.hero-sec{display:block;padding:72px 0 56px;position:relative;overflow:hidden}
+header.hero-sec::before{content:"";position:absolute;inset:-20% -10% auto;height:420px;background:radial-gradient(ellipse at 30% 40%,rgba(45,212,191,.16),transparent 55%),radial-gradient(ellipse at 70% 30%,rgba(14,165,233,.14),transparent 50%);pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
 h1{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:14px 0 18px}
 .lede{font-size:1.125rem;color:var(--muted);max-width:540px}
@@ -108,9 +108,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 .honest{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(45,212,191,.06),transparent);color:var(--muted);font-size:14px}
 @media (max-width:860px){
   .hero-grid,.grid-3,.grid-2{grid-template-columns:1fr}
-  .navlinks{display:none}
+  .navrow{height:auto;flex-wrap:wrap;padding:10px 0}
+  .navlinks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+  .navlinks a{padding:9px 2px}
   .stat-row{grid-template-columns:1fr}
 }
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 .check-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;padding:40px 0 64px}
 .sticky-score{position:sticky;top:80px}
@@ -188,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           <div class="mono" style="font-size:11px;color:var(--muted)">/ 100</div>
         </div>
       </div>
-      <p id="tierLabel" class="muted" style="text-align:center;font-size:14px;margin-bottom:12px">Answer to score</p>
+      <p id="tierLabel" class="muted" role="status" aria-live="polite" style="text-align:center;font-size:14px;margin-bottom:12px">Answer to score</p>
       <div class="legend">
         <span class="pill"><span class="dot" style="background:var(--bad)"></span>0–39 High risk</span>
         <span class="pill"><span class="dot" style="background:var(--warn)"></span>40–69 Gaps</span>
