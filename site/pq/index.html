@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PQ fees" />
+<title>Bot Lock post-quantum fee tester</title>
+<link rel="manifest" href="/pq/manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Crect x='8' y='14' width='16' height='11' rx='2' fill='none' stroke='%232dd4bf' stroke-width='2'/%3E%3Cpath d='M11 14v-3a5 5 0 0 1 10 0v3' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0b1220;--panel:#132038;--line:#243552;--ink:#e8eef8;--muted:#93a4bd;--teal:#2dd4bf;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070d18;color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif}
+body{min-height:100dvh;display:grid;place-items:start center}
+.phone{width:min(430px,100%);min-height:100dvh;background:var(--bg);padding:18px 16px 28px;border-inline:1px solid #15233b}
+a{color:var(--teal)}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.top a{color:var(--muted);text-decoration:none;font-size:13px}
+h1{font-size:1.7rem;margin:6px 0 8px}
+#source{color:var(--muted);font-size:13px;margin:0 0 16px}
+.offer{width:100%;text-align:left;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;cursor:pointer}
+.offer.on{border-color:rgba(45,212,191,.7)}
+.offer-name{font-weight:600}
+.offer-price{font-family:Newsreader,serif;font-size:1.15rem}
+.offer-meta{grid-column:1 / -1;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:11px}
+#sheet{margin-top:8px;background:#101c31;border:1px solid var(--line);border-radius:16px;padding:16px}
+#sheet h2{font-size:1.45rem;margin:6px 0}
+#sheet-summary{color:var(--muted);font-size:14px}
+#includes{margin:12px 0;padding-left:18px;color:var(--muted);font-size:14px}
+#fee-rows{display:grid;gap:8px;margin:12px 0}
+#fee-rows div{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px}
+#fee-rows dt{color:var(--muted)}
+#fee-rows dd{margin:0;text-align:right;font-family:"IBM Plex Mono",monospace}
+label{display:block;font-size:13px;margin:12px 0 6px}
+textarea,input[type="text"]{width:100%;background:#0b1220;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.check input{margin-top:3px}
+button.pay,#call{display:flex;justify-content:center;width:100%;margin-top:12px;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:600;text-decoration:none}
+button.pay{background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#041018}
+button.pay:disabled{background:#243552;color:#6d7f9a}
+#call{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#block{font-size:12px;color:var(--muted);min-height:2.4em}
+.warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<main class="phone">
+  <div class="top">
+    <span class="kicker">Bot Lock</span>
+    <a href="/post-quantum">All options</a>
+  </div>
+  <h1>Fee check</h1>
+  <p id="source">Loading Stripe fees…</p>
+  <div id="offers"></div>
+  <section id="sheet" hidden>
+    <p class="kicker" id="sheet-kicker"></p>
+    <h2 id="sheet-title"></h2>
+    <p id="sheet-summary"></p>
+    <ul id="includes"></ul>
+    <dl id="fee-rows"></dl>
+    <form id="checkout-form">
+      <label for="domains">Domains you own or are authorized to test</label>
+      <textarea id="domains" name="domains" rows="3" placeholder="example.com"></textarea>
+      <label class="check"><input id="authorize" type="checkbox" /> I own these domains or I am authorized to test them.</label>
+      <p id="block"></p>
+      <button class="pay" id="pay" type="submit" disabled>Open Stripe checkout</button>
+    </form>
+    <a id="call" hidden href="https://calendly.com/coltsinsider/30min">Book the scoping call</a>
+  </section>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

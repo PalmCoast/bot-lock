@@ -3,19 +3,27 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bot Lock — Reduce AI agent risk with policy, audit, and least privilege</title>
-<meta name="description" content="Bot Lock helps teams reduce AI agent risk: free weighted security Check, Field Kit playbook and policy templates, Pro MCP identity/vault/audit. Built by AgentHive Inc." />
-<link rel="canonical" href="https://clawlock-security.netlify.app/" />
+<title>Bot Lock: AI agent security, policy gates and audit</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bot Lock" />
+    <meta property="og:url" content="https://bot-lock.netlify.app/" />
+    <meta property="og:title" content="Bot Lock — lock down what your AI agents can do" />
+    <meta property="og:description" content="Your agents can reach tools, files, and credentials. Bot Lock puts policy gates, audit, and least privilege in front of them. Start with the free MIT MCP server and the Bot Lock Check; The Field Kit adds the playbook and policy templates." />
+    <meta property="og:image" content="https://bot-lock.netlify.app/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bot Lock: lock down what your bots can do." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bot Lock — lock down what your AI agents can do" />
+    <meta name="twitter:description" content="Policy gates, audit, and least privilege for AI agents. Free MIT MCP server and Bot Lock Check from AgentHive Inc." />
+    <meta name="twitter:image" content="https://bot-lock.netlify.app/og.png" />
+    <meta name="twitter:image:alt" content="Bot Lock: lock down what your bots can do." />
+
+<meta name="description" content="Lock down AI agents with a free MIT MCP server (identity, vault, audit, policy gates), a free security Check, and the $49 Field Kit playbook." />
+<link rel="canonical" href="https://bot-lock.netlify.app/" />
 <meta name="theme-color" content="#0b1220" />
 <meta name="robots" content="index,follow" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Bot Lock" />
-<meta property="og:title" content="Bot Lock — Reduce AI agent risk" />
-<meta property="og:description" content="Free Bot Lock Check, Field Kit playbook + policies, Pro MCP identity/vault/audit. Honest controls — not a magic guarantee." />
-<meta property="og:url" content="https://clawlock-security.netlify.app/" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Bot Lock — Reduce AI agent risk" />
-<meta name="twitter:description" content="Free Check, Field Kit, Pro. Cool-headed agent security from AgentHive Inc." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Crect x='8' y='14' width='16' height='11' rx='2' fill='none' stroke='%232dd4bf' stroke-width='2'/%3E%3Cpath d='M11 14v-3a5 5 0 0 1 10 0v3' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,22 +34,25 @@
   "@graph":[
     {
       "@type":"Organization",
-      "@id":"https://clawlock-security.netlify.app/#org",
+      "@id":"https://bot-lock.netlify.app/#org",
       "name":"AgentHive Inc.",
+      "sameAs":["https://agenthiveinc.com/"],
       "email":"Daniel@agenthiveinc.com",
-      "url":"https://clawlock-security.netlify.app/"
+      "url":"https://bot-lock.netlify.app/"
     },
     {
       "@type":"SoftwareApplication",
       "name":"Bot Lock",
       "applicationCategory":"SecurityApplication",
-      "description":"Reduces AI agent risk with self-assessment, playbook, policy templates, and MCP identity/vault/audit path.",
-      "url":"https://clawlock-security.netlify.app/",
-      "publisher":{"@id":"https://clawlock-security.netlify.app/#org"},
+      "description":"Reduces AI agent risk with a free MIT MCP server (identity, vault, audit, policy gates), a self-assessment, and a paid playbook with policy templates.",
+      "url":"https://bot-lock.netlify.app/",
+      "operatingSystem":"Node.js (MCP server), any browser (Check)",
+      "publisher":{"@id":"https://bot-lock.netlify.app/#org"},
+      "author":{"@type":"Person","name":"Daniel Graham","url":"https://agenthiveinc.com/about"},
       "offers":[
-        {"@type":"Offer","name":"Bot Lock Check","price":"0","priceCurrency":"USD"},
-        {"@type":"Offer","name":"Bot Lock Field Kit","price":"49","priceCurrency":"USD"},
-        {"@type":"Offer","name":"Bot Lock Pro","price":"149","priceCurrency":"USD"}
+        {"@type":"Offer","name":"Bot Lock MCP server (MIT)","price":"0","priceCurrency":"USD","url":"https://github.com/PalmCoast/bot-lock/tree/main/mcp"},
+        {"@type":"Offer","name":"Bot Lock Check","price":"0","priceCurrency":"USD","url":"https://bot-lock.netlify.app/check.html"},
+        {"@type":"Offer","name":"Bot Lock Field Kit (one-time)","price":"49","priceCurrency":"USD","url":"https://bot-lock.netlify.app/#pricing"}
       ]
     }
   ]
@@ -107,6 +118,7 @@ section{padding:64px 0}
 .section-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:640px}
 h2{font-size:clamp(1.6rem,3vw,2.15rem)}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-3.four{grid-template-columns:repeat(2,1fr)}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .feature h3{font-size:1.15rem;margin:10px 0 8px}
 .feature p{color:var(--muted);font-size:.95rem}
@@ -129,11 +141,19 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 .footrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .honest{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(45,212,191,.06),transparent);color:var(--muted);font-size:14px}
 @media (max-width:860px){
-  .hero-grid,.grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-grid,.grid-3,.grid-3.four,.grid-2{grid-template-columns:1fr}
   .navlinks{display:none}
   .stat-row{grid-template-columns:1fr}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the MCP server really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Bot Lock MCP server is MIT-licensed and runs locally: Ed25519 agent identity, an AES-256-GCM vault, a signed hash-chained audit log, deny-by-default scope checks and a kill switch. The source is on GitHub."}}, {"@type": "Question", "name": "What do I get for $49?", "acceptedAnswer": {"@type": "Answer", "text": "The full Bot Lock Playbook plus policy YAML templates for deny-by-default tools, an MCP allowlist, secrets and a kill switch, and a 30-day adoption plan. It is a one-time Stripe checkout; after payment you land on the full playbook."}}, {"@type": "Question", "name": "Will this stop prompt injection?", "acceptedAnswer": {"@type": "Answer", "text": "No tool can promise that. Bot Lock reduces agent risk when you apply layered controls: least privilege, audit and deny-by-default tools. It does not replace authorized red-team verification."}}, {"@type": "Question", "name": "Does the Check send my answers anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scoring runs entirely in your browser, with no account and no server. Results are guidance, not a certification."}}, {"@type": "Question", "name": "Does the playbook include exploits or attack payloads?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is defense-only guidance for systems you are authorized to control: principles, checklists, anti-patterns and a verification playbook."}}]}</script>
+<!-- AgentHive PostHog (project 598301), added 2026-12-01. Public write-only project token. -->
+<script>(function(){try{if(window.__PH_SKIP||window.posthog&&window.posthog.__loaded||navigator.webdriver||/shipcheck|HeadlessChrome|clicktest|owner-security-review|AgentHiveSalesRead|Respondent-DomainSecurity|iPhone OS 13_2_3/i.test(navigator.userAgent||""))return;
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group get_distinct_id getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_y9BPZxQLpF7FviUKN6JSBqSUD7fcnwXuXzHzDQ8asLjv",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",capture_pageview:"history_change",autocapture:false,disable_session_recording:true});
+posthog.register({site:location.hostname,project:"598301",ph_install:"2026-12-01"});
+document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var u=new URL(a.href,location.href);var h=u.hostname.replace(/^www\./,"");var money=/^(firstdeploy\.ai|agenthiveinc\.com)$/.test(h);var go=/^\/(go\/|triage\/?$|consult\/?$|send-your-bill)/.test(u.pathname);if(!money&&!(h===location.hostname&&go))return;posthog.capture("feeder_cta_click",{via:"client_feeder",href:u.href.slice(0,300),dest_host:h,dest_path:u.pathname,from:location.hostname+location.pathname},{send_instantly:true,transport:"sendBeacon"});}catch(e){}},true);
+}catch(e){}})();</script>
 </head>
 <body>
 <nav>
@@ -141,10 +161,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#041018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Bot Lock</span></a>
     <div class="navlinks">
       <a href="/#themes">Themes</a>
-      <a href="/check.html">Check</a>
-      <a href="/playbook.html">Playbook</a>
+      <a href='/check'>Check</a>
+      <a href="/playbook-teaser">Playbook preview</a>
       <a href="/#pricing">Pricing</a>
-      <a class="btn btn-primary btn-sm" href="/check.html">Run free Check</a>
+      <a href="/post-quantum">Post-quantum</a>
+      <a href='/about'>About</a>
+      <a class='btn btn-primary btn-sm' href='/check'>Run free Check</a>
     </div>
   </div>
 </nav>
@@ -153,21 +175,16 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     <div>
       <div class="kicker">AgentHive Inc. · Agent security</div>
       <h1>Lock down what your bots can do.</h1>
-      <p class="lede">Bot Lock helps you reduce AI agent risk with least privilege, audit, and deny-by-default tools — not wishful system prompts. Honest controls. No magic guarantee.</p>
+      <p class="lede">For teams running AI agents with tool access: a free MCP server and security Check, plus a $49 Field Kit playbook. Least privilege, audit and deny-by-default tools instead of system-prompt promises.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/check.html">Run free Bot Lock Check</a>
-        <a class="btn btn-ghost" href="/#pricing">See Field Kit &amp; Pro</a>
+        <a class='btn btn-primary' href='/check'>Run free Bot Lock Check</a>
+        <a class="btn btn-ghost" href="/#pricing">Get the Field Kit, $49 one-time</a>
       </div>
     </div>
     <div class="card glow">
-      <div class="kicker">Weighted research themes</div>
-      <p style="margin:10px 0 16px;color:var(--muted);font-size:14px">From 20 educational AI-security sources (2026). Top risks we bake into Check &amp; Playbook:</p>
-      <div class="stat-row">
-        <div class="stat"><b>16/20</b><span>Prompt injection</span></div>
-        <div class="stat"><b>16/20</b><span>Logging &amp; audit</span></div>
-        <div class="stat"><b>12/20</b><span>Least privilege</span></div>
-      </div>
-      <p class="note" style="margin-top:16px">Also weighted: excessive agency, tool abuse, MCP supply chain, secrets, exfil, guardrails, token delegation.</p>
+      <div class="kicker">What Check and the playbook cover</div>
+      <p style="margin:10px 0 16px;color:var(--muted);font-size:14px">The defensive themes Bot Lock is built around:</p>
+      <p class="note">Prompt injection, logging and audit, least privilege, excessive agency, tool abuse, MCP supply chain, secrets, data exfiltration, guardrails and token delegation.</p>
     </div>
   </div>
 </hero>
@@ -176,24 +193,24 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Product</div>
-      <h2>Start free. Harden with the Field Kit. Scale with Pro.</h2>
+      <h2>Start free with the MCP server. Add the playbook when you need it.</h2>
       <p class="muted">Defense in depth for LLM apps, agents, MCP servers, and multi-agent workflows.</p>
     </div>
-    <div class="grid-3">
+    <div class="grid-3 four">
+      <div class="card feature">
+        <div class="icon">⌘</div>
+        <h3>Bot Lock MCP — free</h3>
+        <p>MIT-licensed local MCP server: Ed25519 agent identity, AES-256-GCM vault, signed hash-chained audit log, deny-by-default scope checks, and a kill switch. <a href="https://github.com/PalmCoast/bot-lock/tree/main/mcp">Source on GitHub</a>.</p>
+      </div>
       <div class="card feature">
         <div class="icon">✓</div>
         <h3>Bot Lock Check</h3>
-        <p>Interactive self-assessment scored from weighted AI security themes. Works offline in your browser.</p>
+        <p>Interactive self-assessment across the AI security themes below. Works offline in your browser. <a href='/check'>Run the free Check</a>.</p>
       </div>
       <div class="card feature">
         <div class="icon">▣</div>
         <h3>Field Kit</h3>
         <p>Dense playbook plus deny-by-default tools, MCP allowlist, secrets, and kill-switch YAML templates.</p>
-      </div>
-      <div class="card feature">
-        <div class="icon">⬡</div>
-        <h3>Pro</h3>
-        <p>Field Kit plus MCP identity, vault issuance patterns, and immutable audit guidance for production agents.</p>
       </div>
     </div>
   </div>
@@ -202,26 +219,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 <section id="themes" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Research-backed</div>
-      <h2>Controls ranked by how often experts talk about them</h2>
-      <p class="muted">We weight Bot Lock Check and the playbook toward the themes that show up most — so you fix what matters first.</p>
+      <div class="kicker">Themes</div>
+      <h2>Ten defensive themes, in the order we tackle them</h2>
+      <p class="muted">Bot Lock Check and the playbook cover these themes in this priority order. The order is our own ranking, not a survey result.</p>
     </div>
     <div class="card" style="overflow:auto">
-      <table class="theme-table">
-        <thead><tr><th>Theme</th><th>Weight</th><th>Coverage</th></tr></thead>
-        <tbody>
-          <tr><td>Prompt injection / jailbreak</td><td class="mono">16/20</td><td><div class="bar"><i style="width:80%"></i></div></td></tr>
-          <tr><td>Logging / monitoring / audit</td><td class="mono">16/20</td><td><div class="bar"><i style="width:80%"></i></div></td></tr>
-          <tr><td>Least privilege / IAM</td><td class="mono">12/20</td><td><div class="bar"><i style="width:60%"></i></div></td></tr>
-          <tr><td>Excessive agency / autonomy</td><td class="mono">11/20</td><td><div class="bar"><i style="width:55%"></i></div></td></tr>
-          <tr><td>Agent tool abuse</td><td class="mono">11/20</td><td><div class="bar"><i style="width:55%"></i></div></td></tr>
-          <tr><td>Supply chain / MCP / plugins</td><td class="mono">11/20</td><td><div class="bar"><i style="width:55%"></i></div></td></tr>
-          <tr><td>Secrets management</td><td class="mono">10/20</td><td><div class="bar"><i style="width:50%"></i></div></td></tr>
-          <tr><td>Data exfiltration / privacy</td><td class="mono">9/20</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
-          <tr><td>Guardrails / I/O filtering</td><td class="mono">9/20</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
-          <tr><td>Token delegation / OAuth</td><td class="mono">9/20</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
-        </tbody>
-      </table>
+      <table class="theme-table"><thead><tr><th>#</th><th>Theme</th><th>Operator focus</th></tr></thead><tbody><tr><td class="mono">1</td><td>Prompt injection / jailbreak</td><td>Untrusted text as executable influence</td></tr><tr><td class="mono">2</td><td>Logging / monitoring / audit</td><td>Assume breach; instrument everything</td></tr><tr><td class="mono">3</td><td>Least privilege / IAM</td><td>Task-scoped, time-bound access</td></tr><tr><td class="mono">4</td><td>Excessive agency / autonomy</td><td>Cap autonomy and blast radius</td></tr><tr><td class="mono">5</td><td>Agent tool abuse</td><td>Tools are the new attack surface</td></tr><tr><td class="mono">6</td><td>Supply chain / MCP / plugins</td><td>Untrusted by default</td></tr><tr><td class="mono">7</td><td>Secrets management</td><td>Vaults, not prompts</td></tr><tr><td class="mono">8</td><td>Data exfiltration / privacy</td><td>DLP and egress controls</td></tr><tr><td class="mono">9</td><td>Guardrails / I/O filtering</td><td>Defense outside the model</td></tr><tr><td class="mono">10</td><td>Token delegation / OAuth</td><td>No confused-deputy passthrough</td></tr></tbody></table>
     </div>
   </div>
 </section>
@@ -230,20 +233,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Pricing</div>
-      <h2>Simple tiers. Live checkout.</h2>
-      <p class="muted">One-time Stripe checkout on the First Deploy account. After pay you land on the playbook.</p>
+      <h2>One kit. One price. Live checkout.</h2>
+      <p class="muted">The MCP server and Check are free. The Field Kit is a one-time Stripe checkout on the First Deploy account. After you pay you land on the playbook.</p>
     </div>
-    <div class="grid-3">
-      <div class="card price">
-        <div class="kicker">Free</div>
-        <div class="amt">$0</div>
-        <ul>
-          <li>Bot Lock Check (browser, offline-capable)</li>
-          <li>Weighted theme scoring</li>
-          <li>Shareable risk snapshot</li>
-        </ul>
-        <a class="btn btn-ghost" href="/check.html">Start Check</a>
-      </div>
+    <div style="display:grid;grid-template-columns:minmax(0,460px);justify-content:center">
       <div class="card price featured">
         <span class="badge">Popular</span>
         <div class="kicker">Field Kit</div>
@@ -257,35 +250,82 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
         <a class="btn btn-primary" href="https://buy.stripe.com/00weVdcf24uLbCZfKG2ZO1c">Get Field Kit</a>
         <p class="note">Live Stripe checkout.</p>
       </div>
-      <div class="card price">
-        <div class="kicker">Pro</div>
-        <div class="amt">$149 <small>one-time</small></div>
-        <ul>
-          <li>Everything in Field Kit</li>
-          <li>MCP identity (NHI) patterns</li>
-          <li>Vault issuance &amp; audience binding</li>
-          <li>Immutable audit guidance</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://buy.stripe.com/00w6oH1Aof9pdL7dCy2ZO1d">Get Pro</a>
-        <p class="note">Live Stripe checkout.</p>
-      </div>
     </div>
+    <p class="muted" style="text-align:center;margin-top:18px">Free: the MIT <a href="https://github.com/PalmCoast/bot-lock/tree/main/mcp">Bot Lock MCP server</a> and the <a href='/check'>Bot Lock Check</a>, no account.</p>
     <p class="honest" style="margin-top:24px"><strong style="color:var(--ink)">Honest positioning:</strong> Bot Lock reduces agent risk when you apply layered controls. It does not guarantee zero successful injections or replace authorized red-team verification.</p>
   </div>
 </section>
+<section id="post-quantum">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Post-quantum</div>
+      <h2>Readiness for the domains you own.</h2>
+      <p class="muted">The AgentHive post-quantum options, checked out on the Stripe prices already on the account. Snapshot is $149. The phone tester shows every fee before it opens checkout.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/post-quantum">See the options</a>
+      <a class="btn btn-ghost" href="/pq/">Test the Stripe fees</a>
+    </div>
+  </div>
+</section>
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it works</div>
+      <h2 id="how-h">Four steps, in order.</h2>
+    </div>
+    <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card feature">
+        <div class="kicker">1 · Free</div>
+        <h3>Run the Check</h3>
+        <p>Score your agent setup against the themes above. Runs in your browser, works offline, and gives you a shareable risk snapshot. <a href='/check'>Run the free Check</a>.</p>
+      </div>
+      <div class="card feature">
+        <div class="kicker">2 · Free</div>
+        <h3>Install the MCP server</h3>
+        <p>MIT-licensed and local: Ed25519 agent identity, AES-256-GCM vault, signed hash-chained audit log, deny-by-default scope checks and a kill switch. <a href="https://github.com/PalmCoast/bot-lock/tree/main/mcp">Source on GitHub</a>.</p>
+      </div>
+      <div class="card feature">
+        <div class="kicker">3 · $49 one-time</div>
+        <h3>Apply the Field Kit</h3>
+        <p>The full playbook plus policy YAML for deny-by-default tools, MCP allowlist, secrets and kill switch, and a 30-day adoption plan. <a href="/playbook-teaser">Read the free preview</a>.</p>
+      </div>
+      <div class="card feature">
+        <div class="kicker">4 · Free</div>
+        <h3>Re-run the Check</h3>
+        <p>After you apply the policies, score your setup again and keep the new snapshot next to the old one. <a href='/check'>Run the Check</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">FAQ</div>
+      <h2 id="faq-h">Before you buy.</h2>
+    </div>
+    <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Is the MCP server really free?</summary><p class="muted" style="margin:.6rem 0 0">Yes. The Bot Lock MCP server is MIT-licensed and runs locally: Ed25519 agent identity, an AES-256-GCM vault, a signed hash-chained audit log, deny-by-default scope checks and a kill switch. The source is on GitHub.</p></details>
+    <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">What do I get for $49?</summary><p class="muted" style="margin:.6rem 0 0">The full Bot Lock Playbook plus policy YAML templates for deny-by-default tools, an MCP allowlist, secrets and a kill switch, and a 30-day adoption plan. It is a one-time Stripe checkout; after payment you land on the full playbook.</p></details>
+    <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Will this stop prompt injection?</summary><p class="muted" style="margin:.6rem 0 0">No tool can promise that. Bot Lock reduces agent risk when you apply layered controls: least privilege, audit and deny-by-default tools. It does not replace authorized red-team verification.</p></details>
+    <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Does the Check send my answers anywhere?</summary><p class="muted" style="margin:.6rem 0 0">No. Scoring runs entirely in your browser, with no account and no server. Results are guidance, not a certification.</p></details>
+    <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Does the playbook include exploits or attack payloads?</summary><p class="muted" style="margin:.6rem 0 0">No. It is defense-only guidance for systems you are authorized to control: principles, checklists, anti-patterns and a verification playbook.</p></details>
+    <p style="margin-top:18px"><a class="btn btn-primary" href="https://buy.stripe.com/00weVdcf24uLbCZfKG2ZO1c">Get the Field Kit, $49</a> <a class='btn btn-ghost' href='/check'>Run the free Check</a></p>
+  </div>
+</section>
+
 
 <section style="padding-top:0">
   <div class="wrap grid-2">
     <div class="card">
-      <div class="kicker">Playbook teaser</div>
+      <div class="kicker">Playbook preview</div>
       <h3 style="margin:10px 0">Threat model → controls → verify</h3>
-      <p class="muted" style="font-size:14px">Dense, defense-only guidance: principles, checklists, anti-patterns, and a verification playbook for systems you own.</p>
-      <a class="btn btn-ghost btn-sm" style="margin-top:16px" href="/playbook.html">Read teaser</a>
+      <p class="muted" style="font-size:14px">Dense, defense-only guidance: principles, checklists, anti-patterns, and a verification playbook for systems you own. Read the contents and chapter 1 free.</p>
+      <a class="btn btn-ghost btn-sm" href="/playbook-teaser" style="margin-top:16px">Read the preview</a>
     </div>
     <div class="card">
       <div class="kicker">Contact</div>
       <h3 style="margin:10px 0">Ship safer agents</h3>
-      <p class="muted" style="font-size:14px">Questions on Field Kit, Pro, or enterprise rollout? Reach Daniel Graham / Reed at AgentHive Inc.</p>
+      <p class="muted" style="font-size:14px">Questions on the Field Kit or an enterprise rollout? Email Daniel Graham at AgentHive Inc.</p>
       <a class="btn btn-ghost btn-sm" style="margin-top:16px" href="mailto:Daniel@agenthiveinc.com?subject=Bot%20Lock">Email Daniel</a>
     </div>
   </div>
@@ -294,13 +334,17 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <div class="wrap footrow">
     <div>
       <strong style="color:var(--ink)">Bot Lock</strong> by AgentHive Inc.<br/>
-      Reduces agent risk. Not a magic guarantee.
+      Reduces agent risk. Honest controls, no magic.<br/>
+      <a href='/check'>Free Check</a> · <a href="/playbook-teaser">Playbook preview</a> · <a href="/#pricing">Pricing</a> · <a href="/post-quantum">Post-quantum</a> · <a href="https://github.com/PalmCoast/bot-lock/tree/main/mcp">MCP server on GitHub</a> · <a href='/about'>About</a>
     </div>
     <div>
       <a href="mailto:Daniel@agenthiveinc.com">Daniel@agenthiveinc.com</a><br/>
-      <span class="mono" style="font-size:12px">clawlock-security.netlify.app</span>
+      <a href="tel:+13203356186">320-335-6186</a>
     </div>
   </div>
 </footer>
+
+<style>.ah-family{max-width:1120px;margin:0 auto;padding:18px 20px 26px;font:13px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;opacity:.82;text-align:center;border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25)}.ah-family p{margin:.2rem 0}.ah-family a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ah-family .sep{opacity:.5;margin:0 .35rem}</style>
+<div class="ah-family" aria-label="AgentHive Inc family of sites"><p><a href="https://agenthiveinc.com/?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">AgentHive Inc</a><span class="sep">·</span><a href="https://agenthiveinc.com/about?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">About Daniel Graham</a><span class="sep">·</span><a href="https://agenthiveinc.com/consult?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">Consult</a><span class="sep">·</span><a href="https://firstdeploy.ai/?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">First Deploy</a><span class="sep">·</span><a href="https://ainexus360.com/">AI Nexus 360</a><span class="sep">·</span><a href="https://infrastructure.agenthiveinc.com/">Infrastructure</a><span class="sep">·</span><a href="https://flick.firstdeploy.ai/">Flick</a><span class="sep">·</span><a href="https://jobproof.firstdeploy.ai/">JobProof</a><span class="sep">·</span><a href="https://indexme.lol/">IndexMe</a><span class="sep">·</span><a href="https://bot-lock.netlify.app/" aria-current="page">Bot Lock</a><span class="sep">·</span><a href="https://join.netlify.com/mn6b2zkzsv2b" target="_blank" rel="sponsored noopener">Hosted on Netlify</a></p><p>Built by Daniel Graham, founder of AgentHive Inc · 25 years in enterprise IT and telecom · Palm Coast, FL · <a href="tel:+13203356186">320-335-6186</a> · <a href="mailto:daniel@agenthiveinc.com">daniel@agenthiveinc.com</a></p></div>
 </body>
 </html>

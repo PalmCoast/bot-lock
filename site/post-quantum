@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Post-quantum readiness options | Bot Lock</title>
+<meta name="description" content="Post-quantum readiness for domains you own. Snapshot $149, plan $1,500, monitoring $149 a month, and the combined security review. Fees come from the live Stripe prices." />
+<link rel="canonical" href="https://bot-lock.netlify.app/post-quantum" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="robots" content="index,follow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Crect x='8' y='14' width='16' height='11' rx='2' fill='none' stroke='%232dd4bf' stroke-width='2'/%3E%3Cpath d='M11 14v-3a5 5 0 0 1 10 0v3' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0b1220;--bg2:#0f1a2e;--panel:#132038;--line:#243552;--line2:#2f4568;--ink:#e8eef8;--muted:#93a4bd;--faint:#6d7f9a;--teal:#2dd4bf}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.muted{color:var(--muted)}
+nav{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,#14b8a6,#0ea5e9 55%,#6366f1);color:#041018}
+.btn-ghost{border-color:var(--line2);color:var(--ink)}
+header.hero{padding:64px 0 24px}
+h1{font-size:clamp(2rem,4vw,3.1rem);margin:12px 0 16px;max-width:16ch}
+.lede{max-width:640px;color:var(--muted);font-size:1.05rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+section{padding:28px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card.featured{border-color:rgba(45,212,191,.45)}
+.amt{font-family:Newsreader,serif;font-size:2.2rem}
+.amt small{font-size:1rem;color:var(--muted);font-family:"IBM Plex Sans",sans-serif}
+ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+ul li::before{content:"▹ ";color:var(--teal)}
+.note{font-size:12px;color:var(--faint);font-family:"IBM Plex Mono",monospace}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+@media (max-width:800px){.grid{grid-template-columns:1fr}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap navrow">
+    <a class="brand" href="/">Bot Lock</a>
+    <div class="navlinks">
+      <a href="/#pricing">Field Kit</a>
+      <a href="/post-quantum">Post-quantum</a>
+      <a href="/pq/">Fee tester</a>
+      <a class="btn btn-primary" href="/pq/?offer=pq-snapshot">Check the $149 fee</a>
+    </div>
+  </div>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AgentHive Inc · Domains you own</div>
+    <h1>Post-quantum options, on the Stripe fees already in place.</h1>
+    <p class="lede">Same readiness offers as the AgentHive post-quantum page. Each button uses the live Palm Coast AI Stripe price: $149 snapshot, $1,500 plan, $149 a month monitoring, $2,500 combined review, and $750 add-on. Remediation stays a scoping call because Stripe has no fixed price for it.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/pq/?offer=pq-snapshot">Open the fee tester</a>
+      <a class="btn btn-ghost" href="#options">See the options</a>
+    </div>
+  </div>
+</header>
+<section id="options">
+  <div class="wrap grid">
+    <article class="card featured" id="pq-snapshot">
+      <div class="kicker">Readiness Snapshot</div>
+      <div class="amt" data-price-for="pq-snapshot">$149.00 one time</div>
+      <p class="muted">The outside-in first look. You list domains at checkout. The written report follows within 48 hours of confirmation.</p>
+      <ul>
+        <li>Protocol versions, ciphers, and whether a post-quantum key exchange is offered</li>
+        <li>Certificate key type and length, plus names in public certificate logs</li>
+        <li>DKIM key lengths, SPF, DMARC, and MTA-STS</li>
+        <li>DNSSEC, CAA, and the vendor stack visible from DNS</li>
+        <li>Green, yellow, and red findings with a top-five fix list</li>
+      </ul>
+      <a class="btn btn-primary" href="/pq/?offer=pq-snapshot">Test this fee</a>
+      <p class="note" data-price-id="pq-snapshot"></p>
+    </article>
+    <article class="card" id="pq-plan">
+      <div class="kicker">Readiness Plan</div>
+      <div class="amt" data-price-for="pq-plan">$1,500.00 one time</div>
+      <p class="muted">Snapshot plus vendors, inventory, and a written plan with an owner.</p>
+      <ul>
+        <li>Everything in the Snapshot</li>
+        <li>Vendor questionnaire for up to 10 vendors</li>
+        <li>Crypto inventory template and a 60 to 90 minute call</li>
+        <li>Written plan with quick wins, long-lead items, and a map to 2031</li>
+        <li>Delivered over about 2 to 3 weeks</li>
+      </ul>
+      <a class="btn btn-ghost" href="/pq/?offer=pq-plan">Test this fee</a>
+      <p class="note" data-price-id="pq-plan"></p>
+    </article>
+    <article class="card" id="pq-remediation">
+      <div class="kicker">Readiness + Remediation</div>
+      <div class="amt" data-price-for="pq-remediation">From $4,000.00 on a call</div>
+      <p class="muted">Hands-on fixes. Because the work touches your systems, it starts with a call and a signed scope. There is no Stripe price for this option.</p>
+      <ul>
+        <li>Everything in the Readiness Plan</li>
+        <li>Fixes you authorize in writing, including hybrid post-quantum TLS where the host supports it</li>
+        <li>Firmware and root-of-trust replacement list</li>
+        <li>Nothing starts until the scope is signed</li>
+      </ul>
+      <a class="btn btn-ghost" href="/pq/?offer=pq-remediation">See why this is not a charge</a>
+      <p class="note">No Stripe product</p>
+    </article>
+    <article class="card" id="pq-monitor">
+      <div class="kicker">Readiness Monitoring</div>
+      <div class="amt" data-price-for="pq-monitor">$149.00/mo</div>
+      <p class="muted">So the plan does not go stale. Month to month on Stripe.</p>
+      <ul>
+        <li>Quarterly re-scan and a change report</li>
+        <li>Alerts for weak keys and certificate or DKIM expiry</li>
+        <li>Vendor roadmap tracking</li>
+        <li>Cancel any time</li>
+      </ul>
+      <a class="btn btn-ghost" href="/pq/?offer=pq-monitor">Test this fee</a>
+      <p class="note" data-price-id="pq-monitor"></p>
+    </article>
+    <article class="card" id="pq-review">
+      <div class="kicker">Security Readiness Review</div>
+      <div class="amt" data-price-for="pq-review">$2,500.00 one time</div>
+      <p class="muted">Ransomware exposure and post-quantum readiness in one intake, one scan, and one report.</p>
+      <ul>
+        <li>One outside-in scan for both sections</li>
+        <li>Ransomware exposure of what is publicly visible</li>
+        <li>Post-quantum section with the Snapshot findings</li>
+        <li>Anything inside the network waits for written authorization</li>
+      </ul>
+      <a class="btn btn-ghost" href="/pq/?offer=pq-review">Test this fee</a>
+      <p class="note" data-price-id="pq-review"></p>
+    </article>
+    <article class="card" id="pq-addon">
+      <div class="kicker">Post-quantum add-on</div>
+      <div class="amt" data-price-for="pq-addon">$750.00 one time</div>
+      <p class="muted">For clients who already bought the ransomware audit. Same intake, same scan, post-quantum section added.</p>
+      <ul>
+        <li>Same intake and scan as the audit</li>
+        <li>Post-quantum section added to the report</li>
+        <li>Only for AgentHive ransomware audit clients</li>
+      </ul>
+      <a class="btn btn-ghost" href="/pq/?offer=pq-addon">Test this fee</a>
+      <p class="note" data-price-id="pq-addon"></p>
+    </article>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <a href="/">Bot Lock</a> · <a href="/pq/">Mobile fee tester</a> · <a href="mailto:daniel@agenthiveinc.com">daniel@agenthiveinc.com</a>
+    <p class="muted" style="margin-top:8px">Advisory review of domains you own or are authorized to test. Outside-in connections, DNS, and public certificate logs. Liability is limited to the fee paid.</p>
+  </div>
+</footer>
+<script type="module">
+import { priceLabel } from "./pq/fees.js";
+const response = await fetch("/pq/fees.json");
+const { offers } = await response.json();
+for (const offer of offers) {
+  const amount = document.querySelector(`[data-price-for="${offer.id}"]`);
+  if (amount) amount.textContent = priceLabel(offer);
+  const id = document.querySelector(`[data-price-id="${offer.id}"]`);
+  if (id && offer.stripePriceId) id.textContent = offer.stripePriceId;
+}
+</script>
+</body>
+</html>

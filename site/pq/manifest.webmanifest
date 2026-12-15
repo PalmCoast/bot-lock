@@ -1,0 +1,10 @@
+{
+  "name": "Bot Lock post-quantum fees",
+  "short_name": "PQ fees",
+  "start_url": "/pq/",
+  "scope": "/pq/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "description": "Check the live Stripe fee for each post-quantum option before checkout."
+}
