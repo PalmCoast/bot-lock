@@ -140,6 +140,8 @@ h2{font-size:clamp(1.6rem,3vw,2.15rem)}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
 .footrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .honest{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(45,212,191,.06),transparent);color:var(--muted);font-size:14px}
+#checkEmbed{height:1250px}
+@media (max-width:900px){#checkEmbed{height:2400px}}
 @media (max-width:860px){
   .hero-grid,.grid-3,.grid-3.four,.grid-2{grid-template-columns:1fr}
   .navrow{height:auto;flex-wrap:wrap;padding:10px 0}
@@ -192,14 +194,14 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
       <p style="margin:10px 0 16px;color:var(--muted);font-size:14px">The defensive themes Bot Lock is built around:</p>
       <p class="note">Prompt injection, logging and audit, least privilege, excessive agency, tool abuse, MCP supply chain, secrets, data exfiltration, guardrails and token delegation.</p>
     </div>
-    <div style="margin-top:36px">
+  </div>
+  <div class="wrap" style="margin-top:36px">
       <div class="kicker">Live · Bot Lock Check</div>
       <h2 style="font-size:1.35rem;margin:10px 0 14px">Run the readiness check right here</h2>
       <div class="card" style="padding:10px;overflow:hidden">
-        <iframe id="checkEmbed" src="/check.html?embed=1" title="Bot Lock Check readiness check, embedded" loading="eager" style="width:100%;height:760px;border:0;display:block;background:transparent"></iframe>
+        <iframe id="checkEmbed" src="/check.html?embed=1" title="Bot Lock Check readiness check, embedded" loading="eager" style="width:100%;border:0;display:block;background:transparent"></iframe>
       </div>
       <p class="note" style="margin-top:10px">The same free Check as the <a href='/check'>full page</a> — scoring stays in your browser. Copy a shareable link from the scorecard to send your result.</p>
-    </div>
   </div>
 </header>
 
@@ -399,6 +401,6 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
 <style>.ah-family{max-width:1120px;margin:0 auto;padding:18px 20px 26px;font:13px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;opacity:.82;text-align:center;border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25)}.ah-family p{margin:.2rem 0}.ah-family a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ah-family .sep{opacity:.5;margin:0 .35rem}</style>
 <div class="ah-family" aria-label="AgentHive Inc family of sites"><p><a href="https://agenthiveinc.com/?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">AgentHive Inc</a><span class="sep">·</span><a href="https://agenthiveinc.com/about?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">About Daniel Graham</a><span class="sep">·</span><a href="https://agenthiveinc.com/consult?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">Consult</a><span class="sep">·</span><a href="https://firstdeploy.ai/?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">First Deploy</a><span class="sep">·</span><a href="https://ainexus360.com/">AI Nexus 360</a><span class="sep">·</span><a href="https://infrastructure.agenthiveinc.com/">Infrastructure</a><span class="sep">·</span><a href="https://flick.firstdeploy.ai/">Flick</a><span class="sep">·</span><a href="https://jobproof.firstdeploy.ai/">JobProof</a><span class="sep">·</span><a href="https://indexme.lol/">IndexMe</a><span class="sep">·</span><a href="https://bot-lock.netlify.app/" aria-current="page">Bot Lock</a><span class="sep">·</span><a href="https://join.netlify.com/mn6b2zkzsv2b" target="_blank" rel="sponsored noopener">Hosted on Netlify</a></p><p>Built by Daniel Graham, founder of AgentHive Inc · 25 years in enterprise IT and telecom · Palm Coast, FL · <a href="tel:+13203356186">320-335-6186</a> · <a href="mailto:daniel@agenthiveinc.com">daniel@agenthiveinc.com</a></p></div>
 <script>(function(){try{document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest("a[data-buy-product]");if(!a)return;if(!window.posthog||!posthog.capture)return;var q=new URLSearchParams(location.search);posthog.capture("buy_click",{product:a.getAttribute("data-buy-product"),price:a.getAttribute("data-buy-price"),page:location.pathname,utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||""},{send_instantly:true,transport:"sendBeacon"});}catch(e){}},true);}catch(e){}})();</script>
-<script>window.addEventListener("message",function(ev){try{if(ev.origin!==location.origin)return;var d=ev.data||{};if(d.type==="botlock-check-height"&&d.h>0){var f=document.getElementById("checkEmbed");if(f)f.style.height=d.h+"px";}}catch(e){}});</script>
+<script>(function(){var deadline=0;function scrollToHash(){try{if(!location.hash||Date.now()>deadline)return;var t=document.querySelector(location.hash);if(!t)return;var y=t.getBoundingClientRect().top+window.scrollY-80;window.scrollTo(0,y);}catch(e){}}window.addEventListener("message",function(ev){try{if(ev.origin!==location.origin)return;var d=ev.data||{};if(d.type==="botlock-check-height"&&d.h>0){var f=document.getElementById("checkEmbed");if(f)f.style.height=d.h+"px";scrollToHash();}}catch(e){}});var f=document.getElementById("checkEmbed");if(f)f.addEventListener("load",function(){deadline=Date.now()+6000;setTimeout(scrollToHash,400);setTimeout(scrollToHash,1500);setTimeout(scrollToHash,3000);setTimeout(scrollToHash,5000);});})();</script>
 </body>
 </html>
