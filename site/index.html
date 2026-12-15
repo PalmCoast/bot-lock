@@ -156,6 +156,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group get_distinct_id getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init("phc_y9BPZxQLpF7FviUKN6JSBqSUD7fcnwXuXzHzDQ8asLjv",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",capture_pageview:"history_change",autocapture:false,disable_session_recording:true});
 posthog.register({site:location.hostname,project:"598301",ph_install:"2026-12-01"});
+try{var u=new URLSearchParams(location.search);var utm={};["utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(function(k){var v=u.get(k);if(v)utm[k]=v;});if(Object.keys(utm).length)posthog.register(utm);}catch(e){}
 document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var u=new URL(a.href,location.href);var h=u.hostname.replace(/^www\./,"");var money=/^(firstdeploy\.ai|agenthiveinc\.com)$/.test(h);var go=/^\/(go\/|triage\/?$|consult\/?$|send-your-bill)/.test(u.pathname);if(!money&&!(h===location.hostname&&go))return;posthog.capture("feeder_cta_click",{via:"client_feeder",href:u.href.slice(0,300),dest_host:h,dest_path:u.pathname,from:location.hostname+location.pathname},{send_instantly:true,transport:"sendBeacon"});}catch(e){}},true);
 }catch(e){}})();</script>
 </head>
@@ -191,6 +192,14 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
       <p style="margin:10px 0 16px;color:var(--muted);font-size:14px">The defensive themes Bot Lock is built around:</p>
       <p class="note">Prompt injection, logging and audit, least privilege, excessive agency, tool abuse, MCP supply chain, secrets, data exfiltration, guardrails and token delegation.</p>
     </div>
+    <div style="margin-top:36px">
+      <div class="kicker">Live · Bot Lock Check</div>
+      <h2 style="font-size:1.35rem;margin:10px 0 14px">Run the readiness check right here</h2>
+      <div class="card" style="padding:10px;overflow:hidden">
+        <iframe id="checkEmbed" src="/check.html?embed=1" title="Bot Lock Check readiness check, embedded" loading="eager" style="width:100%;height:760px;border:0;display:block;background:transparent"></iframe>
+      </div>
+      <p class="note" style="margin-top:10px">The same free Check as the <a href='/check'>full page</a> — scoring stays in your browser. Copy a shareable link from the scorecard to send your result.</p>
+    </div>
   </div>
 </header>
 
@@ -218,6 +227,17 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
         <p>Dense playbook plus deny-by-default tools, MCP allowlist, secrets, and kill-switch YAML templates.</p>
       </div>
     </div>
+    <div class="card" style="margin-top:16px;background:#070d18;border-color:#243552">
+      <div class="kicker">Real terminal · Bot Lock MCP server</div>
+      <pre class="mono" style="margin:12px 0 0;font-size:13px;line-height:1.65;overflow-x:auto;color:#c7d2e4;white-space:pre">$ node mcp/dist/index.js
+<span style="color:#7d90ab">→ {"jsonrpc":"2.0","id":1,"method":"initialize",…}</span>
+← {"protocolVersion":"2024-11-05",…,"serverInfo":{"name":"bot-lock","version":"1.1.0"}}
+<span style="color:#7d90ab">→ {"jsonrpc":"2.0","id":2,"method":"tools/list"}</span>
+← 14 tools: botlock_status · botlock_identity_create · botlock_vault_put
+  botlock_vault_get · botlock_audit_append · botlock_audit_verify
+  botlock_scope_check · botlock_policy_show · botlock_kill_switch …</pre>
+      <p class="note" style="margin-top:10px">Captured from the local MCP server in this repo (MIT-licensed). Ed25519 identity, AES-256-GCM vault, signed hash-chained audit log, deny-by-default scope checks, kill switch.</p>
+    </div>
   </div>
 </section>
 
@@ -228,6 +248,32 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
       <h2>Ten defensive themes, in the order we tackle them</h2>
       <p class="muted">Bot Lock Check and the playbook cover these themes in this priority order. The order is our own ranking, not a survey result.</p>
     </div>
+    <svg viewBox="0 0 920 252" width="100%" role="img" aria-label="Diagram of the ten defensive themes in the order Bot Lock tackles them: prompt injection, logging and audit, least privilege, excessive agency, tool abuse, supply chain and MCP, secrets, data exfiltration, guardrails, token delegation." style="display:block;height:auto;max-width:920px;margin:0 auto 20px">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker></defs>
+      <g font-family="IBM Plex Sans, system-ui, sans-serif">
+        <rect x="0" y="10" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="14" y="38" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">01</text><text x="14" y="72" font-size="16" fill="#e8eef8">Prompt injection</text>
+        <rect x="188" y="10" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="202" y="38" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">02</text><text x="202" y="72" font-size="16" fill="#e8eef8">Logging &amp; audit</text>
+        <rect x="376" y="10" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="390" y="38" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">03</text><text x="390" y="72" font-size="16" fill="#e8eef8">Least privilege</text>
+        <rect x="564" y="10" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="578" y="38" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">04</text><text x="578" y="72" font-size="16" fill="#e8eef8">Excessive agency</text>
+        <rect x="752" y="10" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="766" y="38" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">05</text><text x="766" y="72" font-size="16" fill="#e8eef8">Tool abuse</text>
+        <rect x="752" y="150" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="766" y="178" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">06</text><text x="766" y="212" font-size="15" fill="#e8eef8">Supply chain / MCP</text>
+        <rect x="564" y="150" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="578" y="178" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">07</text><text x="578" y="212" font-size="16" fill="#e8eef8">Secrets</text>
+        <rect x="376" y="150" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="390" y="178" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">08</text><text x="390" y="212" font-size="16" fill="#e8eef8">Exfiltration</text>
+        <rect x="188" y="150" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="202" y="178" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">09</text><text x="202" y="212" font-size="16" fill="#e8eef8">Guardrails / I/O</text>
+        <rect x="0" y="150" width="168" height="92" rx="14" fill="#132038" stroke="#2f4568"/><text x="14" y="178" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2dd4bf">10</text><text x="14" y="212" font-size="16" fill="#e8eef8">Token delegation</text>
+        <g stroke="#2dd4bf" stroke-width="2" fill="none">
+          <path d="M172,56 L182,56" marker-end="url(#arr)"/>
+          <path d="M360,56 L370,56" marker-end="url(#arr)"/>
+          <path d="M548,56 L558,56" marker-end="url(#arr)"/>
+          <path d="M736,56 L746,56" marker-end="url(#arr)"/>
+          <path d="M836,106 L836,140" marker-end="url(#arr)"/>
+          <path d="M748,196 L738,196" marker-end="url(#arr)"/>
+          <path d="M560,196 L550,196" marker-end="url(#arr)"/>
+          <path d="M372,196 L362,196" marker-end="url(#arr)"/>
+          <path d="M184,196 L174,196" marker-end="url(#arr)"/>
+        </g>
+      </g>
+    </svg>
     <div class="card" style="overflow:auto">
       <table class="theme-table"><thead><tr><th>#</th><th>Theme</th><th>Operator focus</th></tr></thead><tbody><tr><td class="mono">1</td><td>Prompt injection / jailbreak</td><td>Untrusted text as executable influence</td></tr><tr><td class="mono">2</td><td>Logging / monitoring / audit</td><td>Assume breach; instrument everything</td></tr><tr><td class="mono">3</td><td>Least privilege / IAM</td><td>Task-scoped, time-bound access</td></tr><tr><td class="mono">4</td><td>Excessive agency / autonomy</td><td>Cap autonomy and blast radius</td></tr><tr><td class="mono">5</td><td>Agent tool abuse</td><td>Tools are the new attack surface</td></tr><tr><td class="mono">6</td><td>Supply chain / MCP / plugins</td><td>Untrusted by default</td></tr><tr><td class="mono">7</td><td>Secrets management</td><td>Vaults, not prompts</td></tr><tr><td class="mono">8</td><td>Data exfiltration / privacy</td><td>DLP and egress controls</td></tr><tr><td class="mono">9</td><td>Guardrails / I/O filtering</td><td>Defense outside the model</td></tr><tr><td class="mono">10</td><td>Token delegation / OAuth</td><td>No confused-deputy passthrough</td></tr></tbody></table>
     </div>
@@ -252,7 +298,7 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
           <li>MCP allowlist, secrets, kill-switch</li>
           <li>30-day adoption plan</li>
         </ul>
-        <a class="btn btn-primary" href="https://buy.stripe.com/00weVdcf24uLbCZfKG2ZO1c">Get Field Kit</a>
+        <a class="btn btn-primary" href="https://buy.stripe.com/00weVdcf24uLbCZfKG2ZO1c" data-buy-product="field_kit" data-buy-price="49">Get Field Kit</a>
         <p class="note">Live Stripe checkout.</p>
       </div>
     </div>
@@ -314,7 +360,7 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
     <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Will this stop prompt injection?</summary><p class="muted" style="margin:.6rem 0 0">No tool can promise that. Bot Lock reduces agent risk when you apply layered controls: least privilege, audit and deny-by-default tools. It does not replace authorized red-team verification.</p></details>
     <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Does the Check send my answers anywhere?</summary><p class="muted" style="margin:.6rem 0 0">No. Scoring runs entirely in your browser, with no account and no server. Results are guidance, not a certification.</p></details>
     <details class="card" style="margin-bottom:10px"><summary style="font-weight:600;cursor:pointer">Does the playbook include exploits or attack payloads?</summary><p class="muted" style="margin:.6rem 0 0">No. It is defense-only guidance for systems you are authorized to control: principles, checklists, anti-patterns and a verification playbook.</p></details>
-    <p style="margin-top:18px"><a class="btn btn-primary" href="https://buy.stripe.com/00weVdcf24uLbCZfKG2ZO1c">Get the Field Kit, $49</a> <a class='btn btn-ghost' href='/check'>Run the free Check</a></p>
+    <p style="margin-top:18px"><a class="btn btn-primary" href="https://buy.stripe.com/00weVdcf24uLbCZfKG2ZO1c" data-buy-product="field_kit" data-buy-price="49">Get the Field Kit, $49</a> <a class='btn btn-ghost' href='/check'>Run the free Check</a></p>
   </div>
 </section>
 
@@ -341,7 +387,7 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
     <div>
       <strong style="color:var(--ink)">Bot Lock</strong> by AgentHive Inc.<br/>
       Reduces agent risk. Honest controls, no magic.<br/>
-      <a href='/check'>Free Check</a> · <a href="/playbook-teaser">Playbook preview</a> · <a href="/#pricing">Pricing</a> · <a href="/post-quantum">Post-quantum</a> · <a href="https://github.com/PalmCoast/bot-lock/tree/main/mcp">MCP server on GitHub</a> · <a href='/about'>About</a>
+      <a href='/check'>Free Check</a> · <a href="/playbook-teaser">Playbook preview</a> · <a href="/#pricing">Pricing</a> · <a href="/post-quantum">Post-quantum</a> · <a href="https://github.com/PalmCoast/bot-lock/tree/main/mcp">MCP server on GitHub</a> · <a href="/changelog">Changelog</a> · <a href='/about'>About</a>
     </div>
     <div>
       <a href="mailto:Daniel@agenthiveinc.com">Daniel@agenthiveinc.com</a><br/>
@@ -352,5 +398,7 @@ document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.cl
 
 <style>.ah-family{max-width:1120px;margin:0 auto;padding:18px 20px 26px;font:13px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;opacity:.82;text-align:center;border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25)}.ah-family p{margin:.2rem 0}.ah-family a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ah-family .sep{opacity:.5;margin:0 .35rem}</style>
 <div class="ah-family" aria-label="AgentHive Inc family of sites"><p><a href="https://agenthiveinc.com/?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">AgentHive Inc</a><span class="sep">·</span><a href="https://agenthiveinc.com/about?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">About Daniel Graham</a><span class="sep">·</span><a href="https://agenthiveinc.com/consult?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">Consult</a><span class="sep">·</span><a href="https://firstdeploy.ai/?utm_source=bot-lock.netlify.app&amp;utm_medium=referral&amp;utm_campaign=feeder">First Deploy</a><span class="sep">·</span><a href="https://ainexus360.com/">AI Nexus 360</a><span class="sep">·</span><a href="https://infrastructure.agenthiveinc.com/">Infrastructure</a><span class="sep">·</span><a href="https://flick.firstdeploy.ai/">Flick</a><span class="sep">·</span><a href="https://jobproof.firstdeploy.ai/">JobProof</a><span class="sep">·</span><a href="https://indexme.lol/">IndexMe</a><span class="sep">·</span><a href="https://bot-lock.netlify.app/" aria-current="page">Bot Lock</a><span class="sep">·</span><a href="https://join.netlify.com/mn6b2zkzsv2b" target="_blank" rel="sponsored noopener">Hosted on Netlify</a></p><p>Built by Daniel Graham, founder of AgentHive Inc · 25 years in enterprise IT and telecom · Palm Coast, FL · <a href="tel:+13203356186">320-335-6186</a> · <a href="mailto:daniel@agenthiveinc.com">daniel@agenthiveinc.com</a></p></div>
+<script>(function(){try{document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest("a[data-buy-product]");if(!a)return;if(!window.posthog||!posthog.capture)return;var q=new URLSearchParams(location.search);posthog.capture("buy_click",{product:a.getAttribute("data-buy-product"),price:a.getAttribute("data-buy-price"),page:location.pathname,utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||""},{send_instantly:true,transport:"sendBeacon"});}catch(e){}},true);}catch(e){}})();</script>
+<script>window.addEventListener("message",function(ev){try{if(ev.origin!==location.origin)return;var d=ev.data||{};if(d.type==="botlock-check-height"&&d.h>0){var f=document.getElementById("checkEmbed");if(f)f.style.height=d.h+"px";}}catch(e){}});</script>
 </body>
 </html>

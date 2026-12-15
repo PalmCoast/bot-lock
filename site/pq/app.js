@@ -93,6 +93,25 @@ function refreshPay() {
   else block.textContent = "Checkout opens the live Stripe payment link. Paying charges the card for the amount above.";
 }
 
+function fireBuyClick(product, price) {
+  try {
+    if (!window.posthog || !posthog.capture) return;
+    const q = new URLSearchParams(location.search);
+    posthog.capture("buy_click", {
+      product,
+      price,
+      page: location.pathname,
+      utm_source: q.get("utm_source") || "",
+      utm_medium: q.get("utm_medium") || "",
+      utm_campaign: q.get("utm_campaign") || "",
+    }, { send_instantly: true, transport: "sendBeacon" });
+  } catch {}
+}
+
+call.addEventListener("click", () => {
+  fireBuyClick(selected?.id || "pq-remediation", 0);
+});
+
 form.addEventListener("input", refreshPay);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -100,6 +119,7 @@ form.addEventListener("submit", (event) => {
   if (!canCheckout(selected, { domains, authorized: authorizeInput.checked })) return;
   const url = checkoutUrl(selected);
   pay.dataset.checkoutUrl = url;
+  fireBuyClick(selected.id, selected.unitAmount != null ? selected.unitAmount / 100 : 0);
   window.location.assign(url);
 });
 
