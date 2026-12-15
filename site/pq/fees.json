@@ -1,0 +1,127 @@
+{
+  "account": "acct_1SqPSHFJWYd4pYux",
+  "accountName": "Palm Coast AI",
+  "livemode": true,
+  "verifiedAt": "2026-12-04",
+  "note": "Amounts and price ids were read from the live Stripe account. The mobile tester uses these until /api/pq-fees can refresh them with STRIPE_SECRET_KEY.",
+  "offers": [
+    {
+      "id": "pq-snapshot",
+      "sku": "pqsnap149",
+      "name": "Readiness Snapshot",
+      "summary": "Outside-in look at the domains you list. Written report within 48 hours of confirmation.",
+      "includes": [
+        "Protocol versions, ciphers, and whether a post-quantum key exchange is offered",
+        "Certificate key type and length, plus names in public certificate logs",
+        "Email authentication: DKIM key lengths, SPF, DMARC, and MTA-STS",
+        "DNSSEC, CAA, and the vendor stack visible from DNS",
+        "Plain-English report with green, yellow, and red findings and a top-five fix list"
+      ],
+      "stripeProductId": "prod_VkDs40zphHO3Io",
+      "stripePriceId": "price_1UijQXFJWYd4pYuxUnB93UsK",
+      "unitAmount": 14900,
+      "currency": "usd",
+      "interval": null,
+      "paymentLink": "https://buy.stripe.com/7sYcN54MAf9p7mJgOK2ZO1X",
+      "checkout": "stripe"
+    },
+    {
+      "id": "pq-plan",
+      "sku": "pqplan1500",
+      "name": "Readiness Plan",
+      "summary": "Snapshot plus a vendor questionnaire, an inventory call, and a written plan.",
+      "includes": [
+        "Everything in the Snapshot",
+        "Vendor and cloud questionnaire for up to 10 vendors",
+        "Crypto inventory template and a 60 to 90 minute working call",
+        "Written transition plan with owners and a milestone map to 2031",
+        "Delivered over about 2 to 3 weeks"
+      ],
+      "stripeProductId": "prod_VkDsWdAOqBaFpn",
+      "stripePriceId": "price_1UijQZFJWYd4pYuxlzH3hAeF",
+      "unitAmount": 150000,
+      "currency": "usd",
+      "interval": null,
+      "paymentLink": "https://buy.stripe.com/14AfZh6UI3qH6iFfKG2ZO1Y",
+      "checkout": "stripe"
+    },
+    {
+      "id": "pq-remediation",
+      "sku": "pqremediation",
+      "name": "Readiness + Remediation",
+      "summary": "Hands-on fixes after a signed scope. Stripe has no fixed price for this option.",
+      "includes": [
+        "Everything in the Readiness Plan",
+        "Fixes you authorize in writing, including hybrid post-quantum TLS where the host supports it",
+        "A firmware and root-of-trust replacement list for the slow items",
+        "Nothing starts until the scope and authorization are signed"
+      ],
+      "stripeProductId": null,
+      "stripePriceId": null,
+      "unitAmount": null,
+      "publishedFromAmount": 400000,
+      "currency": "usd",
+      "interval": null,
+      "paymentLink": null,
+      "checkout": "call",
+      "calendly": "https://calendly.com/coltsinsider/30min"
+    },
+    {
+      "id": "pq-monitor",
+      "sku": "pqmonitor149",
+      "name": "Readiness Monitoring",
+      "summary": "Quarterly re-scans so the plan does not go stale. Month to month.",
+      "includes": [
+        "A re-scan each quarter with a change report",
+        "Alerts for weak keys and certificate or DKIM expiry",
+        "Vendor roadmap tracking against questionnaire answers",
+        "Cancel any time"
+      ],
+      "stripeProductId": "prod_VkDsPKGjFUaWcW",
+      "stripePriceId": "price_1UijQaFJWYd4pYux6rR6ewBG",
+      "unitAmount": 14900,
+      "currency": "usd",
+      "interval": "month",
+      "paymentLink": "https://buy.stripe.com/bJe9ATdj66CTfTf2XU2ZO21",
+      "checkout": "stripe"
+    },
+    {
+      "id": "pq-review",
+      "sku": "secreview2500",
+      "name": "Security Readiness Review",
+      "summary": "Ransomware exposure and post-quantum readiness in one intake, one scan, and one report.",
+      "includes": [
+        "One intake and one outside-in scan for both sections",
+        "Ransomware exposure review of what is publicly visible",
+        "Post-quantum section with the Snapshot findings",
+        "Anything beyond public records waits for written authorization"
+      ],
+      "stripeProductId": "prod_VkDsYlCj0yz3Jg",
+      "stripePriceId": "price_1UijQbFJWYd4pYux7mDvSH1U",
+      "unitAmount": 250000,
+      "currency": "usd",
+      "interval": null,
+      "paymentLink": "https://buy.stripe.com/4gM14n1Ao7GX7mJcyu2ZO1Z",
+      "checkout": "stripe"
+    },
+    {
+      "id": "pq-addon",
+      "sku": "pqaddon750",
+      "name": "Post-quantum add-on",
+      "summary": "Adds the post-quantum section for clients who already bought the ransomware audit.",
+      "includes": [
+        "Same intake and same scan as the ransomware audit",
+        "Post-quantum readiness section added to that report",
+        "Only for AgentHive ransomware audit clients"
+      ],
+      "stripeProductId": "prod_VkDstItgQKWzN3",
+      "stripePriceId": "price_1UijQdFJWYd4pYuxgyGMYo7G",
+      "unitAmount": 75000,
+      "currency": "usd",
+      "interval": null,
+      "paymentLink": "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20",
+      "checkout": "stripe",
+      "audience": "Existing ransomware audit clients"
+    }
+  ]
+}

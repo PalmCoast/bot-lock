@@ -16,6 +16,13 @@
     Content-Type = "text/markdown; charset=utf-8"
     X-Content-Type-Options = "nosniff"
 
+# The homepage embeds the readiness check in a same-origin iframe (/check.html?embed=1).
+# X-Frame-Options DENY on /* blocks that, so the check page allows same-origin framing only.
+[[headers]]
+  for = "/check.html"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
 [[redirects]]
   from = "/playbook.md"
   to = "/playbook/BOT-LOCK-PLAYBOOK.md"
