@@ -118,6 +118,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 
 body.embed nav,body.embed footer,body.embed .ah-family,body.embed .check-intro{display:none}
 body.embed .check-layout{padding-top:8px}
+.mini-score{display:none}
+@media (max-width:900px){
+  .mini-score{display:flex;position:sticky;top:64px;z-index:30;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .mini-score b{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:16px}
+}
+@media (max-width:860px){.mini-score{top:124px}}
+body.embed .mini-score{top:8px}
 .check-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;padding:40px 0 64px}
 .sticky-score{position:sticky;top:80px}
 .score-ring{width:140px;height:140px;margin:0 auto 16px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--pct)*1%), var(--line) 0);display:grid;place-items:center}
@@ -167,14 +174,14 @@ body.embed .check-layout{padding-top:8px}
 <script>if(new URLSearchParams(location.search).get("embed")==="1"){document.body.classList.add("embed");}</script>
 <nav>
   <div class="wrap navrow">
-    <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#041018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Bot Lock</span></a>
+    <a class="brand" href="/" target="_top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#041018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Bot Lock</span></a>
     <div class="navlinks">
-      <a href="/#themes">Themes</a>
-      <a href='/check'>Check</a>
-      <a href="/playbook-teaser">Playbook preview</a>
-      <a href="/#pricing">Pricing</a>
-      <a href='/about'>About</a>
-      <a class="btn btn-primary btn-sm" href="/#pricing">Get the Field Kit</a>
+      <a href="/#themes" target="_top">Themes</a>
+      <a href='/check' target="_top">Check</a>
+      <a href="/playbook-teaser" target="_top">Playbook preview</a>
+      <a href="/#pricing" target="_top">Pricing</a>
+      <a href='/about' target="_top">About</a>
+      <a class="btn btn-primary btn-sm" href="/#pricing" target="_top">Get the Field Kit</a>
     </div>
   </div>
 </nav>
@@ -185,7 +192,9 @@ body.embed .check-layout{padding-top:8px}
   <p class="muted" style="max-width:620px">Answer yes/no against weighted AI security themes. Scoring runs entirely in your browser — no account, no server. Results are guidance, not a certification.</p>
 </div>
 <div class="wrap check-layout">
-  <div id="themes"></div>
+  <div id="themes">
+    <div class="mini-score" aria-label="Running score"><span>Score <b id="miniScore">0</b>/100</span><span class="muted" id="miniTier">Answer to score</span></div>
+  </div>
   <aside class="sticky-score">
     <div class="card glow">
       <div class="kicker">Your score</div>
@@ -203,7 +212,11 @@ body.embed .check-layout{padding-top:8px}
         <span class="pill"><span class="dot" style="background:var(--good)"></span>70–100 Stronger</span>
       </div>
       <p class="note" style="margin-top:14px">Weighted by research frequency. Unchecked = not yet in place.</p>
-      <a class="btn btn-primary btn-sm" style="width:100%;margin-top:14px" href="/#pricing" data-buy-product="field_kit" data-buy-price="49">Get Field Kit playbook</a>
+      <div id="missingWrap" style="margin-top:16px">
+        <div class="kicker" style="font-size:10px">Not yet in place — missing controls</div>
+        <ul id="missingList" style="margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);display:grid;gap:5px"></ul>
+      </div>
+      <a class="btn btn-primary btn-sm" style="width:100%;margin-top:14px" href="/#pricing" target="_top" data-buy-product="field_kit" data-buy-price="49">Get Field Kit playbook</a>
       <button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" id="resetBtn">Reset</button>
       <button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" id="shareBtn">Copy shareable result link</button>
       <p class="note" id="shareNote" style="margin-top:8px" aria-live="polite"></p>
@@ -223,7 +236,7 @@ body.embed .check-layout{padding-top:8px}
   </div>
 </footer>
 <style>.ah-family{max-width:1120px;margin:0 auto;padding:18px 20px 26px;font:13px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;opacity:.82;text-align:center;border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25)}.ah-family p{margin:.2rem 0}.ah-family a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ah-family .sep{opacity:.5;margin:0 .35rem}</style>
-<div class="ah-family" aria-label="AgentHive Inc family of sites"><p><a href="https://agenthiveinc.com/">AgentHive Inc</a><span class="sep">·</span><a href="https://agenthiveinc.com/about">About Daniel Graham</a><span class="sep">·</span><a href="https://agenthiveinc.com/consult">Consult</a><span class="sep">·</span><a href="https://firstdeploy.ai/">First Deploy</a><span class="sep">·</span><a href="https://ainexus360.com/">AI Nexus 360</a><span class="sep">·</span><a href="https://infrastructure.agenthiveinc.com/">Infrastructure</a><span class="sep">·</span><a href="https://flick.firstdeploy.ai/">Flick</a><span class="sep">·</span><a href="https://jobproof.firstdeploy.ai/">JobProof</a><span class="sep">·</span><a href="https://indexme.lol/">IndexMe</a><span class="sep">·</span><a href="https://bot-lock.netlify.app/" aria-current="page">Bot Lock</a><span class="sep">·</span><a href="https://join.netlify.com/mn6b2zkzsv2b" target="_blank" rel="sponsored noopener">Hosted on Netlify</a></p><p>Built by Daniel Graham, founder of AgentHive Inc · 25 years in enterprise IT and telecom · Palm Coast, FL · <a href="tel:+13203356186">320-335-6186</a> · <a href="mailto:daniel@agenthiveinc.com">daniel@agenthiveinc.com</a></p></div>
+<div class="ah-family" aria-label="AgentHive Inc family of sites"><p><a href="https://agenthiveinc.com/" target="_blank" rel="noopener">AgentHive Inc</a><span class="sep">·</span><a href="https://agenthiveinc.com/about" target="_blank" rel="noopener">About Daniel Graham</a><span class="sep">·</span><a href="https://agenthiveinc.com/consult" target="_blank" rel="noopener">Consult</a><span class="sep">·</span><a href="https://firstdeploy.ai/" target="_blank" rel="noopener">First Deploy</a><span class="sep">·</span><a href="https://ainexus360.com/" target="_blank" rel="noopener">AI Nexus 360</a><span class="sep">·</span><a href="https://infrastructure.agenthiveinc.com/" target="_blank" rel="noopener">Infrastructure</a><span class="sep">·</span><a href="https://flick.firstdeploy.ai/" target="_blank" rel="noopener">Flick</a><span class="sep">·</span><a href="https://jobproof.firstdeploy.ai/" target="_blank" rel="noopener">JobProof</a><span class="sep">·</span><a href="https://indexme.lol/" target="_blank" rel="noopener">IndexMe</a><span class="sep">·</span><a href="https://bot-lock.netlify.app/" target="_top" aria-current="page">Bot Lock</a><span class="sep">·</span><a href="https://join.netlify.com/mn6b2zkzsv2b" target="_blank" rel="sponsored noopener">Hosted on Netlify</a></p><p>Built by Daniel Graham, founder of AgentHive Inc · 25 years in enterprise IT and telecom · Palm Coast, FL · <a href="tel:+13203356186">320-335-6186</a> · <a href="mailto:daniel@agenthiveinc.com">daniel@agenthiveinc.com</a></p></div>
 <script>
 const THEMES = [
   {
@@ -344,6 +357,22 @@ function score() {
   else if (pct < 40) label.textContent = "High residual risk — prioritize Field Kit controls";
   else if (pct < 70) label.textContent = "Meaningful gaps — tighten tools, identity, audit";
   else label.textContent = "Stronger posture — keep verifying & regressing";
+  const miniScore = document.getElementById("miniScore"), miniTier = document.getElementById("miniTier");
+  if (miniScore) { miniScore.textContent = pct; miniTier.textContent = label.textContent; }
+  const missingList = document.getElementById("missingList");
+  if (missingList) {
+    const anyChecked = boxes.some(b => b.checked);
+    const missingTexts = boxes.filter(b => !b.checked).map(b => {
+      const l = document.querySelector('label[for="' + b.id + '"]');
+      return l ? l.textContent : "";
+    }).filter(Boolean);
+    const items = [];
+    const addItem = (text) => { const li = document.createElement("li"); li.textContent = text; items.push(li); };
+    if (!anyChecked) addItem("Nothing checked yet — missing controls will list here as you answer.");
+    else if (missingTexts.length === 0) addItem("Nothing missing — every control is checked.");
+    else missingTexts.forEach(addItem);
+    missingList.replaceChildren(...items);
+  }
   try { localStorage.setItem("botlock-check", JSON.stringify(boxes.map(b => b.checked))); } catch(e) {}
 }
 
